@@ -13,53 +13,53 @@
     push: d.push !== "false",
   };
   const css = `
-.rsp,.rsp *{box-sizing:border-box}
-.rsp{--a:${cfg.accent};--w:${cfg.width}px;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#151515}
-.rsp-pill{position:fixed;left:20px;bottom:22px;z-index:2147482990;height:50px;padding:0 22px 0 8px;border:0;border-radius:999px;background:#141414;color:#fff;display:flex;align-items:center;gap:11px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 14px 40px rgba(20,20,20,.3);transition:transform .18s,box-shadow .18s,opacity .2s}
-.rsp-pill:hover{transform:translateY(-2px);box-shadow:0 18px 48px rgba(20,20,20,.38)}
-.rsp-pill:focus-visible,.rsp button:focus-visible{outline:3px solid color-mix(in srgb,var(--a) 60%,#fff);outline-offset:2px}
-.rsp-pill i{display:grid!important;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--a);display:block}
-.rsp.open .rsp-pill{opacity:0;pointer-events:none;transform:translateX(-20px)}
-.rsp-panel{position:fixed;top:0;left:0;bottom:0;width:var(--w);z-index:2147483000;background:#fffaf4;border-right:1px solid rgba(20,20,20,.12);box-shadow:12px 0 50px rgba(20,20,20,.14);display:grid;grid-template-rows:auto 1fr auto;transform:translateX(-102%);visibility:hidden;box-shadow:none;transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s .28s}
-.rsp.open .rsp-panel{transform:none;visibility:visible;box-shadow:12px 0 50px rgba(20,20,20,.14);transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s}
-.rsp-head{background:#141414;color:#fff;padding:18px 18px 16px;display:flex;align-items:center;gap:12px;position:relative}
-.rsp-head:after{content:"";position:absolute;left:18px;right:18px;bottom:0;height:1px;background:linear-gradient(90deg,var(--a),transparent)}
-.rsp-orb{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;flex:none;background:var(--a);}
-.rsp-head h3{margin:0;font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
-.rsp-head p{margin:3px 0 0;font-size:12.5px;color:#cfcfcf}
-.rsp-x{margin-left:auto;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff;font-size:20px;line-height:1;cursor:pointer}
-.rsp-x:hover{background:rgba(255,255,255,.14)}
-.rsp-log{overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:12px}
-.rsp-m{max-width:88%;padding:11px 13px;border-radius:18px;font-size:14.5px;line-height:1.5;white-space:pre-wrap;word-wrap:break-word}
-.rsp-m.bot{background:#fff;border:1px solid rgba(20,20,20,.1);border-top-left-radius:6px;box-shadow:0 6px 18px rgba(20,20,20,.04)}
-.rsp-m.user{align-self:flex-end;background:var(--a);color:#fff;font-weight:600;border-bottom-right-radius:6px}
-.rsp-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
-.rsp-chips button{border:1px solid rgba(20,20,20,.14);background:#fff;border-radius:999px;padding:8px 13px;font:inherit;font-size:13px;font-weight:600;color:#333;cursor:pointer}
-.rsp-chips button:hover{border-color:var(--a);color:var(--a)}
-.rsp-form{display:flex;gap:8px;padding:12px;background:#fff;border-top:1px solid rgba(20,20,20,.08)}
-.rsp-in{flex:1;min-width:0;height:46px;border-radius:999px;border:1px solid rgba(20,20,20,.15);padding:0 16px;font:inherit;font-size:14.5px;outline:none;background:#fff}
-.rsp-in:focus{border-color:var(--a);box-shadow:0 0 0 4px color-mix(in srgb,var(--a) 14%,transparent)}
-.rsp-send{width:46px;height:46px;border:0;border-radius:50%;background:var(--a);color:#fff;display:grid;place-items:center;cursor:pointer;flex:none}
-.rsp-send svg{width:18px;height:18px}
+.sp,.sp *{box-sizing:border-box;border-radius:0!important}
+.sp{--a:${cfg.accent};--w:${cfg.width}px;--line:#d9d9d9;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#111}
+.sp-pill{position:fixed;left:20px;bottom:22px;z-index:2147482990;height:46px;padding:0 20px 0 12px;border:1px solid #111;background:#fff;color:#111;display:flex;align-items:center;gap:10px;font:inherit;font-weight:600;font-size:14.5px;cursor:pointer;transition:background .15s,color .15s,opacity .2s,transform .2s}
+.sp-pill:hover{background:#111;color:#fff}
+.sp-pill:focus-visible,.sp button:focus-visible{outline:2px solid #111;outline-offset:2px}
+.sp-pill svg{display:block}
+.sp.open .sp-pill{opacity:0;pointer-events:none;transform:translateX(-20px)}
+.sp-panel{position:fixed;top:0;left:0;bottom:0;width:var(--w);z-index:2147483000;background:#fff;border-right:1px solid var(--line);display:grid;grid-template-rows:auto 1fr auto;transform:translateX(-102%);visibility:hidden;transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s .28s}
+.sp.open .sp-panel{transform:none;visibility:visible;transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s}
+.sp-head{background:#fff;color:#111;padding:18px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line)}
+.sp-orb{width:36px;height:36px;flex:none;border:1px solid #111;display:grid;place-items:center;color:#111}
+.sp-head h3{margin:0;font-size:17px;font-weight:700;letter-spacing:-.01em;line-height:1.1}
+.sp-head p{margin:3px 0 0;font-size:12.5px;color:#666}
+.sp-x{margin-left:auto;width:34px;height:34px;border:1px solid var(--line);background:#fff;color:#111;font-size:20px;line-height:1;cursor:pointer}
+.sp-x:hover{border-color:#111}
+.sp-log{overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:12px}
+.sp-m{max-width:88%;padding:11px 13px;font-size:14.5px;line-height:1.5;white-space:pre-wrap;word-wrap:break-word}
+.sp-m.bot{background:#fff;border:1px solid var(--line)}
+.sp-m.user{align-self:flex-end;background:#111;color:#fff;border:1px solid #111}
+.sp-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+.sp-chips button{border:1px solid var(--line);background:#fff;padding:8px 12px;font:inherit;font-size:13px;font-weight:500;color:#111;cursor:pointer}
+.sp-chips button:hover{border-color:#111}
+.sp-form{display:flex;gap:8px;padding:12px;background:#fff;border-top:1px solid var(--line)}
+.sp-in{flex:1;min-width:0;height:44px;border:1px solid var(--line);padding:0 14px;font:inherit;font-size:14.5px;outline:none;background:#fff;color:#111}
+.sp-in:focus{border-color:#111}
+.sp-send{width:44px;height:44px;border:1px solid #111;background:#111;color:#fff;display:grid;place-items:center;cursor:pointer;flex:none}
+.sp-send:hover{background:#fff;color:#111}
+.sp-send svg{width:18px;height:18px}
 body.sp-push{transition:margin-left .28s cubic-bezier(.2,.8,.2,1)}
 body.sp-push.sp-open{margin-left:${cfg.width}px}
-@media(max-width:760px){.rsp-panel{width:100vw}body.sp-push.sp-open{margin-left:0}}
-@media(prefers-reduced-motion:reduce){.rsp-panel,body.sp-push{transition:none}}`;
+@media(max-width:760px){.sp-panel{width:100vw}body.sp-push.sp-open{margin-left:0}}
+@media(prefers-reduced-motion:reduce){.sp-panel,body.sp-push{transition:none}}`;
   const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
-  const root = document.createElement("div"); root.className = "rsp";
+  const root = document.createElement("div"); root.className = "sp";
   root.innerHTML = `
-  <button class="rsp-pill" type="button" aria-label="Open ${cfg.title}" aria-expanded="false"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></i>${cfg.pill}</button>
-  <aside class="rsp-panel" role="complementary" aria-label="${cfg.title} assistant" aria-hidden="true">
-    <div class="rsp-head"><div class="rsp-orb"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="22" height="22"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></div><div><h3>${cfg.title}</h3><p>Here to help</p></div><button class="rsp-x" type="button" aria-label="Close ${cfg.title}">×</button></div>
-    <div class="rsp-log" aria-live="polite"></div>
-    <form class="rsp-form"><input class="rsp-in" placeholder="${cfg.placeholder}" aria-label="Message ${cfg.title}" autocomplete="off"><button class="rsp-send" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
+  <button class="sp-pill" type="button" aria-label="Open ${cfg.title}" aria-expanded="false"><span style="display:grid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span>${cfg.pill}</button>
+  <aside class="sp-panel" role="complementary" aria-label="${cfg.title} assistant" aria-hidden="true">
+    <div class="sp-head"><div class="sp-orb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="22" height="22"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></div><div><h3>${cfg.title}</h3><p>Here to help</p></div><button class="sp-x" type="button" aria-label="Close ${cfg.title}">×</button></div>
+    <div class="sp-log" aria-live="polite"></div>
+    <form class="sp-form"><input class="sp-in" placeholder="${cfg.placeholder}" aria-label="Message ${cfg.title}" autocomplete="off"><button class="sp-send" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
   </aside>`;
   document.body.appendChild(root);
   if (cfg.push) document.body.classList.add("sp-push");
 
   const $ = q => root.querySelector(q);
-  const pill = $(".rsp-pill"), panel = $(".rsp-panel"), log = $(".rsp-log"), input = $(".rsp-in");
+  const pill = $(".sp-pill"), panel = $(".sp-panel"), log = $(".sp-log"), input = $(".sp-in");
   function setOpen(o) {
     root.classList.toggle("open", o); document.body.classList.toggle("sp-open", o);
     panel.setAttribute("aria-hidden", String(!o)); pill.setAttribute("aria-expanded", String(o));
@@ -67,15 +67,15 @@ body.sp-push.sp-open{margin-left:${cfg.width}px}
     if (o) setTimeout(() => input.focus(), 300); else pill.focus({ preventScroll: true });
   }
   pill.onclick = () => setOpen(true);
-  $(".rsp-x").onclick = () => setOpen(false);
+  $(".sp-x").onclick = () => setOpen(false);
   addEventListener("keydown", e => { if (e.key === "Escape" && root.classList.contains("open")) setOpen(false); });
 
   function add(role, text) {
-    const m = document.createElement("div"); m.className = "rsp-m " + role; m.textContent = text;
+    const m = document.createElement("div"); m.className = "sp-m " + role; m.textContent = text;
     log.appendChild(m); log.scrollTop = log.scrollHeight; return m;
   }
   add("bot", cfg.greeting);
-  const chips = document.createElement("div"); chips.className = "rsp-chips";
+  const chips = document.createElement("div"); chips.className = "sp-chips";
   ["What can you help with?", "Where do I start?"].forEach(t => { const b = document.createElement("button"); b.type = "button"; b.textContent = t; b.onclick = () => { chips.remove(); send(t); }; chips.appendChild(b); });
   log.appendChild(chips);
 
@@ -96,7 +96,7 @@ body.sp-push.sp-open{margin-left:${cfg.width}px}
     } catch (e) { wait.textContent = "Sorry, I couldn't connect just now. Please try again in a moment."; console.error("[side-panel]", e); }
     log.scrollTop = log.scrollHeight;
   }
-  $(".rsp-form").onsubmit = e => { e.preventDefault(); const t = input.value.trim(); if (!t) return; input.value = ""; chips.remove(); send(t); };
+  $(".sp-form").onsubmit = e => { e.preventDefault(); const t = input.value.trim(); if (!t) return; input.value = ""; chips.remove(); send(t); };
   try { if (sessionStorage.getItem("sp-open") === "1") setOpen(true); } catch (e) {}
   window.SidePanel = { open: () => setOpen(true), close: () => setOpen(false) };
 })();
