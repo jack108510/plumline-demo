@@ -17,8 +17,8 @@
   const css = `
 .sp,.sp *{box-sizing:border-box}
 .sp{--w:${cfg.width}px;--ink:#0d0d0d;--sub:#6e6e80;--soft:#f4f4f4;--line:#e5e5e5;font-family:"Söhne",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
-.sp button{font:inherit;color:inherit}
-.sp-pill{position:fixed;${edge}:20px;bottom:22px;z-index:2147482990;height:48px;padding:0 20px 0 16px;border:1px solid var(--line);border-radius:999px;background:#fff;display:flex;align-items:center;gap:9px;font-weight:600;font-size:14.5px;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.10),0 1px 3px rgba(0,0,0,.06);transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s,opacity .2s}
+.sp button{font:inherit}
+.sp-pill{color:var(--ink);position:fixed;${edge}:20px;bottom:22px;z-index:2147482990;height:48px;padding:0 20px 0 16px;border:1px solid var(--line);border-radius:999px;background:#fff;display:flex;align-items:center;gap:9px;font-weight:600;font-size:14.5px;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.10),0 1px 3px rgba(0,0,0,.06);transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s,opacity .2s}
 .sp-pill:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(0,0,0,.14),0 2px 6px rgba(0,0,0,.06)}
 .sp-pill:active{transform:scale(.97)}
 .sp-pill:focus-visible,.sp button:focus-visible{outline:2px solid #0d0d0d;outline-offset:2px}
