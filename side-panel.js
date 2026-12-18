@@ -1,4 +1,4 @@
-/* Side panel — full-height left dock with a pill launcher.
+/* Side panel — full-height dock (data-side="left|right", default right) with a pill launcher.
    Usage: <script src="side-panel.js" data-title="Assistant" data-accent="#2f3bd4"></script> */
 (function () {
   const s = document.currentScript, d = s ? s.dataset : {};
@@ -11,16 +11,17 @@
     placeholder: d.placeholder || "Ask a question…",
     pill: d.pill || "Ask for help",
     push: d.push !== "false",
+    side: d.side === "left" ? "left" : "right",
   };
   const css = `
 .sp,.sp *{box-sizing:border-box;border-radius:0!important}
 .sp{--a:${cfg.accent};--w:${cfg.width}px;--line:#d9d9d9;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#111}
-.sp-pill{position:fixed;left:20px;bottom:22px;z-index:2147482990;height:46px;padding:0 20px 0 12px;border:1px solid #111;background:#fff;color:#111;display:flex;align-items:center;gap:10px;font:inherit;font-weight:600;font-size:14.5px;cursor:pointer;transition:background .15s,color .15s,opacity .2s,transform .2s}
+.sp-pill{position:fixed;${cfg.side}:20px;bottom:22px;z-index:2147482990;height:46px;padding:0 20px 0 12px;border:1px solid #111;background:#fff;color:#111;display:flex;align-items:center;gap:10px;font:inherit;font-weight:600;font-size:14.5px;cursor:pointer;transition:background .15s,color .15s,opacity .2s,transform .2s}
 .sp-pill:hover{background:#111;color:#fff}
 .sp-pill:focus-visible,.sp button:focus-visible{outline:2px solid #111;outline-offset:2px}
 .sp-pill svg{display:block}
-.sp.open .sp-pill{opacity:0;pointer-events:none;transform:translateX(-20px)}
-.sp-panel{position:fixed;top:0;left:0;bottom:0;width:var(--w);z-index:2147483000;background:#fff;border-right:1px solid var(--line);display:grid;grid-template-rows:auto 1fr auto;transform:translateX(-102%);visibility:hidden;transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s .28s}
+.sp.open .sp-pill{opacity:0;pointer-events:none;transform:translateX(${cfg.side==="left"?"-20px":"20px"})}
+.sp-panel{position:fixed;top:0;${cfg.side}:0;bottom:0;width:var(--w);z-index:2147483000;background:#fff;border-${cfg.side==="left"?"right":"left"}:1px solid var(--line);display:grid;grid-template-rows:auto 1fr auto;transform:translateX(${cfg.side==="left"?"-102%":"102%"});visibility:hidden;transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s .28s}
 .sp.open .sp-panel{transform:none;visibility:visible;transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s}
 .sp-head{background:#fff;color:#111;padding:18px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line)}
 .sp-orb{width:36px;height:36px;flex:none;border:1px solid #111;display:grid;place-items:center;color:#111}
@@ -41,9 +42,9 @@
 .sp-send{width:44px;height:44px;border:1px solid #111;background:#111;color:#fff;display:grid;place-items:center;cursor:pointer;flex:none}
 .sp-send:hover{background:#fff;color:#111}
 .sp-send svg{width:18px;height:18px}
-body.sp-push{transition:margin-left .28s cubic-bezier(.2,.8,.2,1)}
-body.sp-push.sp-open{margin-left:${cfg.width}px}
-@media(max-width:760px){.sp-panel{width:100vw}body.sp-push.sp-open{margin-left:0}}
+body.sp-push{transition:margin-${cfg.side} .28s cubic-bezier(.2,.8,.2,1)}
+body.sp-push.sp-open{margin-${cfg.side}:${cfg.width}px}
+@media(max-width:760px){.sp-panel{width:100vw}body.sp-push.sp-open{margin-${cfg.side}:0}}
 @media(prefers-reduced-motion:reduce){.sp-panel,body.sp-push{transition:none}}`;
   const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
