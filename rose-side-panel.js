@@ -20,8 +20,8 @@
 .rsp-pill:focus-visible,.rsp button:focus-visible{outline:3px solid color-mix(in srgb,var(--a) 60%,#fff);outline-offset:2px}
 .rsp-pill i{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#fff,color-mix(in srgb,var(--a) 55%,#fff) 30%,var(--a) 62%,color-mix(in srgb,var(--a) 40%,#000) 100%);display:block}
 .rsp.open .rsp-pill{opacity:0;pointer-events:none;transform:translateX(-20px)}
-.rsp-panel{position:fixed;top:0;left:0;bottom:0;width:var(--w);z-index:2147483000;background:#fffaf4;border-right:1px solid rgba(20,20,20,.12);box-shadow:12px 0 50px rgba(20,20,20,.14);display:grid;grid-template-rows:auto 1fr auto;transform:translateX(-102%);transition:transform .28s cubic-bezier(.2,.8,.2,1)}
-.rsp.open .rsp-panel{transform:none}
+.rsp-panel{position:fixed;top:0;left:0;bottom:0;width:var(--w);z-index:2147483000;background:#fffaf4;border-right:1px solid rgba(20,20,20,.12);box-shadow:12px 0 50px rgba(20,20,20,.14);display:grid;grid-template-rows:auto 1fr auto;transform:translateX(-102%);visibility:hidden;box-shadow:none;transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s .28s}
+.rsp.open .rsp-panel{transform:none;visibility:visible;box-shadow:12px 0 50px rgba(20,20,20,.14);transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s}
 .rsp-head{background:#141414;color:#fff;padding:18px 18px 16px;display:flex;align-items:center;gap:12px;position:relative}
 .rsp-head:after{content:"";position:absolute;left:18px;right:18px;bottom:0;height:1px;background:linear-gradient(90deg,var(--a),transparent)}
 .rsp-orb{width:42px;height:42px;border-radius:50%;flex:none;background:radial-gradient(circle at 35% 28%,#fff,color-mix(in srgb,var(--a) 55%,#fff) 30%,var(--a) 62%,color-mix(in srgb,var(--a) 40%,#000) 100%);box-shadow:0 0 0 5px color-mix(in srgb,var(--a) 14%,transparent)}
