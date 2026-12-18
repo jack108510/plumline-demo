@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plumline — App</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6fa;--surface:#fff;--ink:#0f172a;--muted:#64708a;--line:#e3e7ef;--brand:#2f3bd4;--brand-d:#232ca8;--soft:#eceefe;--green:#0b7a68;--green-bg:#e3f6f1;--amber:#a4670a;--amber-bg:#fef3dc;--red:#b42318;--red-bg:#fde8e6;--dark:#0b1020}
+*{box-sizing:border-box;margin:0}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:14.5px;line-height:1.5;display:grid;grid-template-columns:232px 1fr;min-height:100vh;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+/* sidebar */
+aside{background:var(--dark);color:#aab3cc;padding:20px 14px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
+.logo{display:flex;align-items:center;gap:9px;color:#fff;font-weight:800;font-size:19px;letter-spacing:-.03em;padding:2px 10px 22px}
+.logo i{width:26px;height:26px;border-radius:8px;background:var(--brand);display:grid;place-items:center}
+.logo i:after{content:"";width:3px;height:14px;background:#fff;border-radius:2px}
+nav a{display:flex;align-items:center;gap:11px;padding:9px 12px;border-radius:9px;font-weight:500;margin-bottom:2px}
+nav a:hover{background:rgba(255,255,255,.06);color:#fff}
+nav a.on{background:var(--brand);color:#fff}
+nav a span{width:20px;text-align:center}
+nav .badge{margin-left:auto;background:#ef4444;color:#fff;border-radius:99px;font-size:11px;font-weight:700;padding:0 7px;width:auto}
+.sp{flex:1}
+.me{display:flex;gap:10px;align-items:center;padding:10px;border-top:1px solid rgba(255,255,255,.08);margin-top:10px}
+.av{width:34px;height:34px;border-radius:50%;background:#4a55e8;color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
+.me b{color:#fff;display:block;font-size:13.5px}.me small{font-size:12px}
+/* main */
+main{min-width:0}
+.top{display:flex;align-items:center;gap:14px;padding:16px 32px;background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.top h1{font-size:21px;letter-spacing:-.025em;font-weight:800}
+.search{margin-left:auto;width:260px;height:38px;border:1px solid var(--line);border-radius:9px;padding:0 13px;font:inherit;background:var(--bg)}
+.btn{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 16px;border-radius:9px;border:1px solid var(--line);background:#fff;font-weight:600;color:var(--ink)}
+.btn:hover{border-color:#c4cbdb}
+.btn.p{background:var(--brand);border-color:var(--brand);color:#fff}.btn.p:hover{background:var(--brand-d)}
+.btn.sm{height:30px;padding:0 11px;font-size:13px;border-radius:7px}
+.btn.g{background:var(--green-bg);border-color:transparent;color:var(--green)}
+.page{padding:28px 32px 60px;max-width:1280px}
+.hint{color:var(--muted);margin:-14px 0 22px}
+/* components */
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+.stat,.box{background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.stat{padding:18px 20px}.stat small{color:var(--muted);font-weight:500}.stat b{display:block;font-size:28px;letter-spacing:-.03em;margin-top:2px}
+.box{padding:20px}.box h3{font-size:16px;margin-bottom:14px;letter-spacing:-.01em}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 10px;border-radius:99px}
+.pg{background:var(--green-bg);color:var(--green)}.pa{background:var(--amber-bg);color:var(--amber)}.pr{background:var(--red-bg);color:var(--red)}.pb{background:var(--soft);color:var(--brand)}.pn{background:#eef0f5;color:var(--muted)}
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-items:start}
+.col{background:#eaedf4;border-radius:14px;padding:12px}
+.col h4{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);padding:4px 6px 10px;display:flex;justify-content:space-between}
+.job{background:#fff;border:1px solid var(--line);border-radius:11px;padding:13px;margin-bottom:10px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.job b{display:block;font-weight:600}.job small{color:var(--muted)}
+.job .row{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:6px}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);padding:10px 14px;border-bottom:1px solid var(--line);background:#fafbfd}
+td{padding:13px 14px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+.tbl{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.right{text-align:right}
+.tabs{display:flex;gap:4px;margin-bottom:18px;border-bottom:1px solid var(--line)}
+.tabs button{border:0;background:none;padding:10px 16px;font-weight:600;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button.on{color:var(--brand);border-color:var(--brand)}
+/* schedule */
+.cal{display:grid;grid-template-columns:110px repeat(5,1fr);background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.cal>div{padding:10px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);min-height:74px;font-size:13px}
+.cal .h{background:#fafbfd;font-weight:700;min-height:0;font-size:12.5px;color:var(--muted)}
+.cal .cn{font-weight:700;background:#fafbfd}
+.ev{background:var(--soft);color:var(--brand);border-radius:7px;padding:5px 8px;font-weight:600;font-size:12.5px;border-left:3px solid var(--brand)}
+.ev.g{background:var(--green-bg);color:var(--green);border-color:var(--green)}
+.ev.a{background:var(--amber-bg);color:var(--amber);border-color:#f59e0b}
+/* forms */
+.form{display:grid;gap:14px;max-width:520px}
+label{display:grid;gap:5px;font-weight:600;font-size:13px}
+input,select,textarea{height:40px;border:1px solid var(--line);border-radius:9px;padding:0 12px;font:inherit;background:#fff}
+textarea{height:80px;padding:10px 12px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--brand);border-color:transparent}
+.sw{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.sw:last-child{border:0}.sw small{color:var(--muted);display:block}
+.tg{width:42px;height:24px;border-radius:99px;background:#ccd2e0;border:0;position:relative;transition:.15s;flex:none}
+.tg:after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.15s}
+.tg.on{background:var(--brand)}.tg.on:after{left:21px}
+.bars{display:grid;gap:12px}
+.bar{display:grid;grid-template-columns:130px 1fr 80px;gap:12px;align-items:center}
+.bar i{display:block;height:14px;border-radius:7px;background:var(--brand)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+/* modal + toast */
+.modal{position:fixed;inset:0;background:rgba(11,16,32,.5);display:none;place-items:center;z-index:50}
+.modal.open{display:grid}
+.mbox{background:#fff;border-radius:18px;padding:26px;width:min(480px,92vw);box-shadow:0 30px 80px rgba(0,0,0,.3)}
+.mbox h3{font-size:19px;margin-bottom:16px}
+.mbox .act{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--dark);color:#fff;padding:12px 20px;border-radius:12px;font-weight:600;transition:.25s;z-index:60}
+#toast.show{transform:translateX(-50%)}
+@media(max-width:1000px){body{grid-template-columns:1fr}aside{display:none}.cards,.board,.two{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<aside>
+  <a class="logo" href="index.html"><i></i>Plumline</a>
+  <nav id="nav"></nav>
+  <div class="sp"></div>
+  <div class="me"><div class="av">JM</div><div><b>Jordan Mills</b><small>Admin · Ironwood Reno</small></div></div>
+</aside>
+<main>
+  <div class="top"><h1 id="title"></h1><input class="search" id="q" placeholder="Search jobs, customers…" aria-label="Search"><button class="btn p" id="newJob">+ New job</button></div>
+  <div class="page" id="view"></div>
+</main>
+
+<div class="modal" id="modal"><div class="mbox"><h3>New job</h3>
+  <form class="form" id="jobForm" style="max-width:none">
+    <label>Job name<input name="name" required placeholder="e.g. Elm St. porch repair"></label>
+    <label>Customer<input name="customer" required placeholder="Customer name"></label>
+    <div class="two" style="gap:12px"><label>Crew<select name="crew"><option>Crew A</option><option>Crew B</option><option>Crew C</option></select></label>
+    <label>Estimate ($)<input name="amount" type="number" min="0" required placeholder="5000"></label></div>
+    <div class="act"><button type="button" class="btn" id="cancel">Cancel</button><button class="btn p" type="submit">Create job</button></div>
+  </form></div></div>
+<div id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s),money=n=>'$'+Number(n).toLocaleString();
+const S={
+ jobs:[
+  {id:1,name:'Maple St. deck rebuild',cust:'Priya Nair',crew:'Crew B',amt:9400,st:'estimate'},
+  {id:2,name:'Harbour Dental fit-out',cust:'Harbour Dental',crew:'Crew A',amt:41200,st:'scheduled'},
+  {id:3,name:'Oakridge fence repair',cust:'Tom Becker',crew:'Crew C',amt:3150,st:'scheduled'},
+  {id:4,name:'Riverside basement',cust:'The Okafors',crew:'Crew A',amt:27800,st:'progress'},
+  {id:5,name:'Linden Ave. roof',cust:'Marcus Lee',crew:'Crew B',amt:14600,st:'progress'},
+  {id:6,name:'Cedar Park kitchen',cust:'Helen Brandt',crew:'Crew A',amt:18420,st:'done'},
+  {id:7,name:'Birch St. bathroom',cust:'Sam Ortiz',crew:'Crew C',amt:7960,st:'done'}],
+ invoices:[
+  {no:'INV-1042',cust:'Greenway Condos',amt:12800,st:'Paid',due:'Dec 02'},
+  {no:'INV-1043',cust:'Kara Singh',amt:2450,st:'Overdue',due:'Dec 05'},
+  {no:'INV-1044',cust:'Westside Bakery',amt:6120,st:'Sent',due:'Dec 22'}],
+ times:[
+  {who:'Luis Ramirez',crew:'Crew A',job:'Riverside basement',hrs:42.5,ok:false},
+  {who:'Aisha Karim',crew:'Crew A',job:'Riverside basement',hrs:40,ok:false},
+  {who:'Ben Tran',crew:'Crew B',job:'Linden Ave. roof',hrs:38,ok:true},
+  {who:'Chloe Dubois',crew:'Crew C',job:'Oakridge fence',hrs:36.5,ok:false}],
+ est:[
+  {no:'EST-208',cust:'Priya Nair',job:'Maple St. deck rebuild',amt:9400,st:'Approved'},
+  {no:'EST-209',cust:'Dana Whitfield',job:'Garage conversion',amt:33500,st:'Awaiting signature'},
+  {no:'EST-210',cust:'Oak Hill School',job:'Playground resurfacing',amt:21900,st:'Draft'}],
+ integ:{QuickBooks:true,Xero:false,Stripe:true,'Google Calendar':false},
+ notif:{'Job status changes':true,'Overdue invoices':true,'Timesheets awaiting approval':false},
+ tab:'profile',jobTab:'board',q:''
+};
+const NAV=[['jobs','📋','Jobs'],['schedule','📅','Schedule'],['crews','👷','Crews'],['time','⏱','Time & pay'],['estimates','📝','Estimates'],['invoices','💵','Invoices'],['reports','📊','Reports'],['settings','⚙️','Settings']];
+const STAGES=[['estimate','Estimate'],['scheduled','Scheduled'],['progress','In progress'],['done','Ready to invoice']];
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2200)}
+function pill(s){const m={Paid:'pg',Sent:'pb',Overdue:'pr',Approved:'pg','Awaiting signature':'pa',Draft:'pn'};return `<span class="pill ${m[s]||'pn'}">${s}</span>`}
+const V={
+jobs(){
+  const q=S.q.toLowerCase(),js=S.jobs.filter(j=>(j.name+j.cust).toLowerCase().includes(q));
+  const open=S.jobs.filter(j=>j.st!=='done').length,val=S.jobs.reduce((a,j)=>a+j.amt,0);
+  return `<div class="cards"><div class="stat"><small>Open jobs</small><b>${open}</b></div><div class="stat"><small>Pipeline value</small><b>${money(val)}</b></div><div class="stat"><small>Ready to invoice</small><b>${S.jobs.filter(j=>j.st==='done').length}</b></div><div class="stat"><small>Crews on site today</small><b>3</b></div></div>
+  <div class="board">${STAGES.map(([k,l],i)=>`<div class="col"><h4>${l}<span>${js.filter(j=>j.st===k).length}</span></h4>${js.filter(j=>j.st===k).map(j=>`<div class="job"><b>${j.name}</b><small>${j.cust} · ${j.crew}</small><div class="row"><b style="font-size:14px">${money(j.amt)}</b>${k==='done'?`<button class="btn sm g" data-inv="${j.id}">Create invoice</button>`:`<button class="btn sm" data-adv="${j.id}">Move to ${STAGES[i+1][1]} →</button>`}</div></div>`).join('')||'<small style="color:var(--muted);padding:6px">No jobs</small>'}</div>`).join('')}</div>`},
+schedule(){
+  const days=['Mon 15','Tue 16','Wed 17','Thu 18','Fri 19'],ev={'Crew A':['Riverside basement','Riverside basement','Harbour Dental fit-out','Harbour Dental fit-out','Harbour Dental fit-out'],'Crew B':['Linden Ave. roof','Linden Ave. roof','Maple St. deck','Maple St. deck','Maple St. deck'],'Crew C':['','Birch St. bathroom','','Oakridge fence','Oakridge fence']};
+  const cl={'Crew A':'','Crew B':'g','Crew C':'a'};
+  return `<p class="hint">Week of December 15. Drag-and-drop is coming soon — use job cards on the Jobs page to reassign.</p><div class="cal"><div class="h">Crew</div>${days.map(d=>`<div class="h">${d}</div>`).join('')}${Object.keys(ev).map(c=>`<div class="cn">${c}</div>${ev[c].map(e=>`<div>${e?`<div class="ev ${cl[c]}">${e}</div>`:''}</div>`).join('')}`).join('')}</div>`},
+crews(){
+  const c=[['Crew A','Luis Ramirez (lead), Aisha Karim, Dev Patel','Riverside basement'],['Crew B','Ben Tran (lead), Mia Chen','Linden Ave. roof'],['Crew C','Chloe Dubois (lead), Noah Fisher','Oakridge fence']];
+  return `<div class="cards" style="grid-template-columns:repeat(3,1fr)">${c.map(x=>`<div class="box"><h3>${x[0]}</h3><p style="color:var(--muted);margin-bottom:12px">${x[1]}</p><span class="pill pb">On site: ${x[2]}</span></div>`).join('')}</div>`},
+time(){
+  const pend=S.times.filter(t=>!t.ok).length;
+  return `<div class="cards" style="grid-template-columns:repeat(3,1fr)"><div class="stat"><small>Hours this week</small><b>${S.times.reduce((a,t)=>a+t.hrs,0)}</b></div><div class="stat"><small>Awaiting approval</small><b>${pend}</b></div><div class="stat"><small>Payroll export</small><b style="font-size:16px;margin-top:8px"><button class="btn p sm" id="exp">Export to QuickBooks</button></b></div></div>
+  <div class="tbl"><table><tr><th>Employee</th><th>Crew</th><th>Job</th><th class="right">Hours</th><th></th></tr>${S.times.map((t,i)=>`<tr><td><b>${t.who}</b></td><td>${t.crew}</td><td>${t.job}</td><td class="right">${t.hrs}</td><td class="right">${t.ok?'<span class="pill pg">Approved</span>':`<button class="btn sm p" data-ap="${i}">Approve</button>`}</td></tr>`).join('')}</table></div>`},
+estimates(){return `<div class="tbl"><table><tr><th>No.</th><th>Customer</th><th>Job</th><th class="right">Amount</th><th>Status</th></tr>${S.est.map(e=>`<tr><td>${e.no}</td><td>${e.cust}</td><td>${e.job}</td><td class="right">${money(e.amt)}</td><td>${pill(e.st)}</td></tr>`).join('')}</table></div>`},
+invoices(){
+  const out=S.invoices.filter(i=>i.st!=='Paid').reduce((a,i)=>a+i.amt,0);
+  return `<div class="cards" style="grid-template-columns:repeat(3,1fr)"><div class="stat"><small>Outstanding</small><b>${money(out)}</b></div><div class="stat"><small>Overdue</small><b>${money(S.invoices.filter(i=>i.st==='Overdue').reduce((a,i)=>a+i.amt,0))}</b></div><div class="stat"><small>Paid this month</small><b>${money(S.invoices.filter(i=>i.st==='Paid').reduce((a,i)=>a+i.amt,0))}</b></div></div>
+  <div class="tbl"><table><tr><th>Invoice</th><th>Customer</th><th>Due</th><th class="right">Amount</th><th>Status</th><th></th></tr>${S.invoices.map((i,x)=>`<tr><td>${i.no}</td><td>${i.cust}</td><td>${i.due}</td><td class="right">${money(i.amt)}</td><td>${pill(i.st)}</td><td class="right">${i.st==='Paid'?'':`<button class="btn sm" data-pay="${x}">Mark as paid</button>`}</td></tr>`).join('')}</table></div>`},
+reports(){
+  const d=[['Labour',62400],['Materials',48900],['Subcontractors',17300],['Equipment',9800]],mx=62400;
+  return `<div class="two"><div class="box"><h3>Costs this quarter</h3><div class="bars">${d.map(x=>`<div class="bar"><span>${x[0]}</span><div><i style="width:${x[1]/mx*100}%"></i></div><b>${money(x[1])}</b></div>`).join('')}</div></div>
+  <div class="box"><h3>Profit margin by job</h3><div class="bars">${[['Cedar Park kitchen',34],['Birch St. bathroom',29],['Riverside basement',22],['Linden Ave. roof',18]].map(x=>`<div class="bar"><span>${x[0]}</span><div><i style="width:${x[1]*2.6}%;background:var(--green)"></i></div><b>${x[1]}%</b></div>`).join('')}</div></div></div>`},
+settings(){
+  const t=S.tab,tabs=[['profile','Profile'],['company','Company'],['integrations','Integrations'],['notifications','Notifications'],['billing','Billing']];
+  const body={
+   profile:`<form class="form" id="saveForm"><label>Full name<input value="Jordan Mills"></label><label>Email<input type="email" value="jordan@ironwoodreno.example"></label><label>Role<select><option>Admin</option><option>Manager</option><option>Crew lead</option></select></label><div><button class="btn p">Save changes</button></div></form>`,
+   company:`<form class="form" id="saveForm"><label>Company name<input value="Ironwood Renovations"></label><label>Business address<input value="214 Harbour Rd, Halifax NS"></label><label>Default hourly rate ($)<input type="number" value="85"></label><label>Invoice terms<select><option>Net 15</option><option selected>Net 30</option><option>Due on receipt</option></select></label><div><button class="btn p">Save changes</button></div></form>`,
+   integrations:`<div class="box" style="max-width:620px;padding:6px 20px">${Object.keys(S.integ).map(k=>`<div class="sw"><div><b>${k}</b><small>${S.integ[k]?'Connected':'Not connected'}</small></div><button class="tg ${S.integ[k]?'on':''}" data-int="${k}" aria-label="Toggle ${k}"></button></div>`).join('')}</div>`,
+   notifications:`<div class="box" style="max-width:620px;padding:6px 20px">${Object.keys(S.notif).map(k=>`<div class="sw"><div><b>${k}</b><small>Email me when this happens</small></div><button class="tg ${S.notif[k]?'on':''}" data-not="${k}" aria-label="Toggle ${k}"></button></div>`).join('')}</div>`,
+   billing:`<div class="box" style="max-width:620px"><h3>Growth plan</h3><p style="color:var(--muted);margin-bottom:14px">6 users · $59/user/month · Renews January 3</p><span class="pill pg">Active</span><div style="margin-top:18px;display:flex;gap:10px"><button class="btn" data-t="Billing portal would open here">Update card</button><button class="btn" data-t="Invoices history would open here">View billing history</button></div></div>`}[t];
+  return `<div class="tabs">${tabs.map(x=>`<button class="${t===x[0]?'on':''}" data-tab="${x[0]}">${x[1]}</button>`).join('')}</div>${body}`}
+};
+function route(){
+  const r=(location.hash.slice(2)||'jobs');const v=V[r]?r:'jobs';
+  $('#nav').innerHTML=NAV.map(([k,i,l])=>`<a href="#/${k}" class="${k===v?'on':''}"><span>${i}</span>${l}${k==='time'&&S.times.some(t=>!t.ok)?`<span class="badge">${S.times.filter(t=>!t.ok).length}</span>`:''}</a>`).join('');
+  $('#title').textContent=NAV.find(n=>n[0]===v)[2];
+  $('#view').innerHTML=V[v]();document.title='Plumline — '+$('#title').textContent;
+}
+addEventListener('hashchange',route);
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+ if(d.adv){const j=S.jobs.find(j=>j.id==d.adv);const k=STAGES.findIndex(s=>s[0]===j.st);j.st=STAGES[k+1][0];toast(`Moved “${j.name}” to ${STAGES[k+1][1]}`);route()}
+ else if(d.inv){const j=S.jobs.find(j=>j.id==d.inv);S.invoices.unshift({no:'INV-'+(1045+S.invoices.length-3),cust:j.cust,amt:j.amt,st:'Sent',due:'Jan 16'});S.jobs=S.jobs.filter(x=>x!==j);toast(`Invoice sent to ${j.cust}`);route()}
+ else if(d.ap){S.times[d.ap].ok=true;toast('Timesheet approved');route()}
+ else if(d.pay){S.invoices[d.pay].st='Paid';toast('Invoice marked as paid');route()}
+ else if(d.tab){S.tab=d.tab;route()}
+ else if(d.int){S.integ[d.int]=!S.integ[d.int];toast(d.int+(S.integ[d.int]?' connected':' disconnected'));route()}
+ else if(d.not){S.notif[d.not]=!S.notif[d.not];route()}
+ else if(d.t)toast(d.t);
+ else if(t.id==='exp'){const n=S.times.filter(x=>x.ok).length;toast(n?`Exported ${n} approved timesheet${n>1?'s':''} to QuickBooks`:'Approve at least one timesheet first')}
+});
+document.addEventListener('submit',e=>{if(e.target.id==='saveForm'){e.preventDefault();toast('Changes saved')}});
+$('#newJob').onclick=()=>$('#modal').classList.add('open');
+$('#cancel').onclick=()=>$('#modal').classList.remove('open');
+$('#jobForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);S.jobs.unshift({id:Date.now(),name:f.get('name'),cust:f.get('customer'),crew:f.get('crew'),amt:+f.get('amount'),st:'estimate'});e.target.reset();$('#modal').classList.remove('open');toast('Job created');location.hash='#/jobs';route()};
+$('#q').oninput=e=>{S.q=e.target.value;if((location.hash.slice(2)||'jobs')!=='jobs')location.hash='#/jobs';route();}
+route();
+</script>
+</body>
+</html>
