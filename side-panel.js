@@ -4,6 +4,7 @@
   const s = document.currentScript, d = s ? s.dataset : {};
   const cfg = {
     api: d.apiBase || "https://wildrose-widget.wildeautomations.com",
+    businessId: d.businessId || "",
     title: d.title || "Assistant",
     width: parseInt(d.width || "420", 10),
     heading: d.heading || "How can I help?",
@@ -119,8 +120,8 @@ body.sp-push.sp-open{margin-${edge}:${cfg.width}px}
     busy = true; add("user", text);
     const bot = add("bot", ""), t = bot.querySelector(".t"); t.innerHTML = '<div class="sp-dot"></div>';
     try {
-      if (!chatId) chatId = (await api("/api/chat/start", { page: location.href, businessName: document.title })).chatId;
-      const j = await api("/api/chat/message", { chatId, content: text, businessName: document.title });
+      if (!chatId) chatId = (await api("/api/chat/start", { page: location.href, businessId: cfg.businessId || undefined, businessName: document.title, website: location.origin + location.pathname })).chatId;
+      const j = await api("/api/chat/message", { chatId, content: text, businessId: cfg.businessId || undefined, businessName: document.title });
       await reveal(t, j.reply || "I can help with that.");
     } catch (e) { t.textContent = "Sorry, I couldn't connect just now. Please try again in a moment."; console.error("[side-panel]", e); }
     busy = false; log.scrollTop = log.scrollHeight;
