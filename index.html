@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plumline — Project management for crews in the field</title>
+<meta name="description" content="Plumline is project management software for construction and field-service teams. Schedules, job sites, time, and invoices in one place.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f8fb;--surface:#fff;--ink:#0f172a;--muted:#5b6478;--line:#e3e7ef;--brand:#2f3bd4;--brand-d:#232ca8;--brand-soft:#eceefe;--teal:#0fa38a;--amber:#f59e0b;--dark:#0b1020}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.serif{font-family:Fraunces,serif;font-style:italic;font-weight:500}
+/* nav */
+header{position:sticky;top:0;z-index:50;background:rgba(247,248,251,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;gap:32px;height:64px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:19px;letter-spacing:-.03em}
+.logo i{width:26px;height:26px;border-radius:8px;background:var(--brand);display:grid;place-items:center}
+.logo i:after{content:"";width:3px;height:14px;background:#fff;border-radius:2px}
+.links{display:flex;gap:26px;font-size:14.5px;font-weight:500;color:var(--muted)}
+.links a:hover{color:var(--ink)}
+.spacer{flex:1}
+.btn{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 20px;border-radius:10px;font-weight:600;font-size:14.5px;border:1px solid var(--line);background:#fff;cursor:pointer;font-family:inherit;color:var(--ink);transition:.15s}
+.btn:hover{border-color:#c9cfdd}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 6px 18px rgba(47,59,212,.28)}
+.btn.primary:hover{background:var(--brand-d)}
+.btn.lg{height:50px;padding:0 26px;font-size:15.5px}
+.signin{font-size:14.5px;font-weight:600;color:var(--muted)}
+/* hero */
+.hero{padding:76px 0 40px;text-align:center}
+.pill{display:inline-flex;gap:8px;align-items:center;background:var(--brand-soft);color:var(--brand);font-weight:600;font-size:13px;padding:6px 14px;border-radius:99px}
+.pill b{background:var(--brand);color:#fff;border-radius:99px;padding:1px 8px;font-size:11px}
+h1{font-size:clamp(40px,6vw,68px);line-height:1.04;letter-spacing:-.04em;font-weight:800;margin:22px auto 20px;max-width:880px}
+.lead{font-size:19px;color:var(--muted);max-width:640px;margin:0 auto 32px}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.fine{font-size:13px;color:var(--muted);margin-top:16px}
+/* product mock */
+.mock{margin:56px auto 0;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:0 40px 90px rgba(15,23,42,.14);overflow:hidden;text-align:left;max-width:1040px}
+.mock-bar{display:flex;gap:7px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);background:#fbfbfd}
+.mock-bar span{width:11px;height:11px;border-radius:50%;background:#dde1ea}
+.mock-bar em{margin-left:14px;font-style:normal;font-size:12.5px;color:var(--muted);background:#fff;border:1px solid var(--line);padding:3px 14px;border-radius:99px}
+.mock-body{display:grid;grid-template-columns:190px 1fr}
+.side{border-right:1px solid var(--line);padding:18px 14px;font-size:13.5px;font-weight:500;color:var(--muted);display:grid;gap:3px;align-content:start;background:#fbfbfd}
+.side div{padding:8px 11px;border-radius:8px}
+.side .on{background:var(--brand-soft);color:var(--brand);font-weight:600}
+.board{padding:22px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.col h5{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:10px;display:flex;justify-content:space-between}
+.card{background:#fff;border:1px solid var(--line);border-radius:11px;padding:12px 13px;margin-bottom:10px;font-size:13.5px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.card b{display:block;font-weight:600;margin-bottom:4px}
+.card small{color:var(--muted);font-size:12px}
+.tag{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;margin-top:8px}
+.t1{background:#e3f6f1;color:#0b7a68}.t2{background:#fef3dc;color:#a4670a}.t3{background:var(--brand-soft);color:var(--brand)}
+/* logos */
+.logos{padding:48px 0 20px;text-align:center}
+.logos p{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:22px}
+.logo-row{display:flex;justify-content:center;gap:44px;flex-wrap:wrap;font-weight:800;font-size:20px;color:#9aa3b6;letter-spacing:-.02em}
+/* sections */
+section{padding:90px 0}
+.eyebrow{font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--brand)}
+h2{font-size:clamp(30px,4vw,46px);line-height:1.1;letter-spacing:-.035em;font-weight:800;margin:12px 0 14px}
+.sub{color:var(--muted);font-size:18px;max-width:600px}
+.center{text-align:center}.center .sub{margin:0 auto}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:48px}
+.feat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px}
+.feat .ic{width:42px;height:42px;border-radius:11px;background:var(--brand-soft);display:grid;place-items:center;font-size:20px;margin-bottom:16px}
+.feat h3{font-size:18px;letter-spacing:-.02em;margin-bottom:6px}
+.feat p{color:var(--muted);font-size:15px}
+/* split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.checks{list-style:none;padding:0;margin-top:24px;display:grid;gap:12px}
+.checks li{display:flex;gap:11px;font-size:16px}
+.checks li:before{content:"✓";flex:none;width:22px;height:22px;border-radius:50%;background:#e3f6f1;color:var(--teal);font-weight:800;font-size:13px;display:grid;place-items:center;margin-top:2px}
+.panel{background:var(--dark);color:#fff;border-radius:20px;padding:28px;box-shadow:0 30px 70px rgba(11,16,32,.3)}
+.panel h4{font-size:13px;color:#8d97b3;text-transform:uppercase;letter-spacing:.1em;margin-bottom:16px}
+.ts{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:15px}
+.ts span:last-child{color:#7ee0cd;font-weight:600}
+.total{display:flex;justify-content:space-between;margin-top:18px;font-size:22px;font-weight:800}
+/* stats */
+.stats{background:var(--dark);color:#fff}
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:center}
+.stat-row b{display:block;font-size:46px;letter-spacing:-.04em;font-weight:800}
+.stat-row span{color:#8d97b3;font-size:14.5px}
+/* testimonial */
+.quote{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:48px;max-width:860px;margin:0 auto;text-align:center}
+.quote p{font-size:26px;line-height:1.35;letter-spacing:-.02em;font-weight:600}
+.who{margin-top:22px;color:var(--muted);font-size:15px}
+/* pricing */
+.toggle{display:inline-flex;background:#e9ecf3;border-radius:99px;padding:4px;margin-top:28px}
+.toggle button{border:0;background:none;font:inherit;font-weight:600;font-size:14px;padding:8px 20px;border-radius:99px;cursor:pointer;color:var(--muted)}
+.toggle button.on{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(15,23,42,.1)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px;text-align:left}
+.plan{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:30px;display:flex;flex-direction:column}
+.plan.hot{border:2px solid var(--brand);box-shadow:0 24px 60px rgba(47,59,212,.16);position:relative}
+.plan.hot:before{content:"Most popular";position:absolute;top:-13px;left:28px;background:var(--brand);color:#fff;font-size:12px;font-weight:700;padding:3px 12px;border-radius:99px}
+.plan h3{font-size:20px}
+.plan .d{color:var(--muted);font-size:14.5px;min-height:44px;margin-top:4px}
+.price{font-size:48px;font-weight:800;letter-spacing:-.04em;margin:18px 0 2px}
+.price small{font-size:15px;color:var(--muted);font-weight:500;letter-spacing:0}
+.plan ul{list-style:none;padding:0;margin:22px 0 28px;display:grid;gap:10px;font-size:14.5px;flex:1}
+.plan li:before{content:"✓ ";color:var(--teal);font-weight:800}
+.plan .btn{justify-content:center;width:100%}
+/* faq */
+.faq{max-width:760px;margin:44px auto 0}
+details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin-bottom:10px}
+summary{font-weight:600;cursor:pointer;font-size:16.5px;list-style:none;display:flex;justify-content:space-between}
+summary:after{content:"+";color:var(--muted);font-size:22px;line-height:1}
+details[open] summary:after{content:"–"}
+details p{color:var(--muted);margin-top:10px;font-size:15.5px}
+/* demo form */
+.book{background:linear-gradient(135deg,#2f3bd4,#4a35c9);color:#fff;border-radius:28px;padding:56px;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.book h2{margin-top:0}.book p{color:#d8dcff;font-size:17px}
+form{background:#fff;border-radius:18px;padding:26px;display:grid;gap:12px;color:var(--ink)}
+form label{font-size:13px;font-weight:600;display:grid;gap:5px}
+form input,form select{height:44px;border:1px solid var(--line);border-radius:9px;padding:0 13px;font:inherit;font-size:15px;background:#fff}
+form input:focus,form select:focus{outline:2px solid var(--brand);border-color:transparent}
+.ok{display:none;text-align:center;padding:30px 10px;color:var(--ink)}
+.ok b{font-size:20px;display:block;margin-bottom:6px}
+/* footer */
+footer{background:var(--dark);color:#8d97b3;padding:64px 0 36px;margin-top:90px}
+.fgrid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px}
+footer h6{color:#fff;font-size:14px;margin-bottom:14px}
+footer a{display:block;font-size:14.5px;margin-bottom:9px}
+footer a:hover{color:#fff}
+.copy{margin-top:48px;padding-top:24px;border-top:1px solid rgba(255,255,255,.08);font-size:13px;display:flex;justify-content:space-between}
+@media(max-width:900px){.links,.signin{display:none}.grid3,.plans,.split,.book,.stat-row,.fgrid{grid-template-columns:1fr}.mock-body{grid-template-columns:1fr}.side{display:none}.board{grid-template-columns:1fr}.book{padding:32px}.stat-row{gap:34px}}
+</style>
+</head>
+<body>
+<header><nav class="wrap">
+  <a class="logo" href="#top"><i></i>Plumline</a>
+  <div class="links"><a href="#product">Product</a><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#customers">Customers</a><a href="#faq">FAQ</a></div>
+  <div class="spacer"></div>
+  <a class="signin" href="#login">Sign in</a>
+  <a class="btn primary" href="#demo">Book a demo</a>
+</nav></header>
+
+<main id="top">
+<section class="hero" style="padding-bottom:0"><div class="wrap">
+  <span class="pill"><b>New</b> Crew scheduling 2.0 is here →</span>
+  <h1>Run every job site <span class="serif">from one screen.</span></h1>
+  <p class="lead">Plumline gives construction and field-service teams one place for schedules, job costs, time tracking, and invoices — so the office and the crew always see the same plan.</p>
+  <div class="cta"><a class="btn primary lg" href="#demo">Book a demo</a><a class="btn lg" href="#pricing">See pricing</a></div>
+  <p class="fine">14-day free trial · No credit card · Set up in an afternoon</p>
+
+  <div class="mock" id="product">
+    <div class="mock-bar"><span></span><span></span><span></span><em>app.plumline.example/jobs</em></div>
+    <div class="mock-body">
+      <div class="side"><div class="on">Jobs</div><div>Schedule</div><div>Crews</div><div>Time &amp; pay</div><div>Estimates</div><div>Invoices</div><div>Reports</div></div>
+      <div class="board">
+        <div class="col"><h5>Scheduled <span>3</span></h5>
+          <div class="card"><b>Maple St. deck rebuild</b><small>Starts Mon · Crew B</small><br><span class="tag t3">Estimate approved</span></div>
+          <div class="card"><b>Harbour Dental fit-out</b><small>Starts Wed · Crew A</small><br><span class="tag t2">Permit pending</span></div>
+          <div class="card"><b>Oakridge fence repair</b><small>Starts Thu · Crew C</small><br><span class="tag t3">Estimate approved</span></div></div>
+        <div class="col"><h5>In progress <span>2</span></h5>
+          <div class="card"><b>Riverside basement</b><small>Day 6 of 12 · Crew A</small><br><span class="tag t1">On budget</span></div>
+          <div class="card"><b>Linden Ave. roof</b><small>Day 2 of 4 · Crew B</small><br><span class="tag t2">Weather delay</span></div></div>
+        <div class="col"><h5>Ready to invoice <span>2</span></h5>
+          <div class="card"><b>Cedar Park kitchen</b><small>$18,420 · 112 hrs logged</small><br><span class="tag t1">Send invoice</span></div>
+          <div class="card"><b>Birch St. bathroom</b><small>$7,960 · 41 hrs logged</small><br><span class="tag t1">Send invoice</span></div></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<div class="logos"><div class="wrap"><p>Trusted by 2,400+ crews across North America</p>
+  <div class="logo-row"><span>Ironwood</span><span>BlueStake</span><span>Hartwell&amp;Co</span><span>Northgate</span><span>Cobalt Mech</span></div></div></div>
+
+<section id="features"><div class="wrap center">
+  <span class="eyebrow">Everything in one place</span>
+  <h2>Built for the way <span class="serif">crews actually work</span></h2>
+  <p class="sub">Stop juggling spreadsheets, group texts, and three different apps.</p>
+  <div class="grid3" style="text-align:left">
+    <div class="feat"><div class="ic">📅</div><h3>Crew scheduling</h3><p>Drag jobs onto a calendar, assign crews, and push changes to every phone instantly.</p></div>
+    <div class="feat"><div class="ic">⏱</div><h3>Time tracking</h3><p>Crews clock in on site with GPS stamps. Hours flow straight into payroll and job costs.</p></div>
+    <div class="feat"><div class="ic">📋</div><h3>Estimates &amp; quotes</h3><p>Build professional estimates from your price book and get them signed on any device.</p></div>
+    <div class="feat"><div class="ic">💵</div><h3>Invoicing</h3><p>Turn finished jobs into invoices in one click. Accept cards and bank transfers online.</p></div>
+    <div class="feat"><div class="ic">📸</div><h3>Site photos &amp; notes</h3><p>Before-and-after photos, punch lists, and change orders attached to the job automatically.</p></div>
+    <div class="feat"><div class="ic">📊</div><h3>Live job costing</h3><p>See labour, materials, and margin per job as work happens — not at month end.</p></div>
+  </div>
+</div></section>
+
+<section style="background:#fff;border-block:1px solid var(--line)"><div class="wrap split">
+  <div>
+    <span class="eyebrow">Time &amp; pay</span>
+    <h2>Payroll prep in <span class="serif">minutes, not days</span></h2>
+    <p class="sub">Approved hours sync to QuickBooks, Xero, or a CSV your accountant already likes.</p>
+    <ul class="checks"><li>GPS-stamped clock-in and clock-out</li><li>Overtime and break rules built in</li><li>One-tap timesheet approval for managers</li><li>Exports to QuickBooks, Xero, and ADP</li></ul>
+  </div>
+  <div class="panel"><h4>Timesheet · Week of Dec 8</h4>
+    <div class="ts"><span>Crew A — Riverside basement</span><span>162.5 hrs</span></div>
+    <div class="ts"><span>Crew B — Linden Ave. roof</span><span>118.0 hrs</span></div>
+    <div class="ts"><span>Crew C — Oakridge fence</span><span>74.5 hrs</span></div>
+    <div class="total"><span>Approved</span><span>355 hrs</span></div></div>
+</div></section>
+
+<section class="stats" style="padding:70px 0"><div class="wrap stat-row">
+  <div><b>2,400+</b><span>Crews on Plumline</span></div><div><b>11 hrs</b><span>Saved per week, per office</span></div>
+  <div><b>32%</b><span>Faster invoice-to-paid</span></div><div><b>4.8/5</b><span>Average rating</span></div></div></section>
+
+<section id="customers"><div class="wrap">
+  <div class="quote"><p>“We went from chasing paper timesheets every Friday to approving everything from the truck. Plumline paid for itself in the first month.”</p>
+  <div class="who"><b style="color:var(--ink)">Dana Whitfield</b> · Owner, Ironwood Renovations</div></div>
+</div></section>
+
+<section id="pricing" style="padding-top:20px"><div class="wrap center">
+  <span class="eyebrow">Pricing</span>
+  <h2>Simple plans that <span class="serif">grow with your crew</span></h2>
+  <p class="sub">Every plan includes a 14-day free trial. Cancel anytime.</p>
+  <div class="toggle" role="group" aria-label="Billing period"><button id="mo" class="on">Monthly</button><button id="yr">Annual · save 20%</button></div>
+  <div class="plans">
+    <div class="plan"><h3>Starter</h3><p class="d">For solo operators and small crews getting organized.</p><div class="price"><span data-m="29" data-y="23">$29</span><small> /user/mo</small></div>
+      <ul><li>Up to 5 users</li><li>Scheduling &amp; dispatch</li><li>Time tracking</li><li>Estimates &amp; invoices</li></ul><a class="btn" href="#demo">Start free trial</a></div>
+    <div class="plan hot"><h3>Growth</h3><p class="d">For growing companies running multiple crews and jobs.</p><div class="price"><span data-m="59" data-y="47">$59</span><small> /user/mo</small></div>
+      <ul><li>Unlimited users</li><li>Live job costing</li><li>QuickBooks &amp; Xero sync</li><li>Photo &amp; document storage</li><li>Priority support</li></ul><a class="btn primary" href="#demo">Start free trial</a></div>
+    <div class="plan"><h3>Enterprise</h3><p class="d">For multi-branch operations with custom needs.</p><div class="price">Custom</div>
+      <ul><li>Everything in Growth</li><li>SSO &amp; audit logs</li><li>Dedicated success manager</li><li>Custom integrations</li></ul><a class="btn" href="#demo">Talk to sales</a></div>
+  </div>
+</div></section>
+
+<section id="faq" style="padding-top:20px"><div class="wrap center">
+  <span class="eyebrow">FAQ</span><h2>Questions, <span class="serif">answered</span></h2>
+  <div class="faq" style="text-align:left">
+    <details open><summary>How long does setup take?</summary><p>Most teams are scheduling real jobs within an afternoon. Import your customers and price book from a spreadsheet, invite your crews, and you’re running. Our team will help for free on Growth and Enterprise.</p></details>
+    <details><summary>Does Plumline work offline on job sites?</summary><p>Yes. The mobile app caches the day’s jobs, lets crews clock in, add notes and photos with no signal, and syncs the moment they’re back online.</p></details>
+    <details><summary>Which accounting tools do you integrate with?</summary><p>QuickBooks Online, Xero, and Sage are supported directly. ADP and Gusto payroll exports are available, and Enterprise customers can request custom integrations.</p></details>
+    <details><summary>Can I change plans or cancel later?</summary><p>Anytime. Upgrades take effect immediately, downgrades at the next billing date, and cancelling never loses your data — you can export everything.</p></details>
+    <details><summary>Is my data secure?</summary><p>Data is encrypted in transit and at rest, backed up daily, and hosted in SOC 2 audited data centers. Enterprise plans add SSO and audit logs.</p></details>
+  </div>
+</div></section>
+
+<section id="demo" style="padding-top:20px"><div class="wrap"><div class="book">
+  <div><h2>See Plumline run <span class="serif">your</span> jobs</h2><p>Book a 30-minute walkthrough. We’ll load a sample of your own work so you can see how it fits before you commit.</p></div>
+  <form id="demoForm">
+    <div id="formFields" style="display:grid;gap:12px">
+      <label>Full name<input name="name" required placeholder="Alex Morgan"></label>
+      <label>Work email<input type="email" name="email" required placeholder="alex@company.com"></label>
+      <label>Crew size<select name="size"><option>1–5 people</option><option>6–20 people</option><option>21–100 people</option><option>100+ people</option></select></label>
+      <button class="btn primary lg" type="submit" style="justify-content:center">Request my demo</button>
+    </div>
+    <div class="ok" id="ok"><b>Thanks — you’re on the list.</b>A Plumline specialist will email you within one business day.</div>
+  </form>
+</div></div></section>
+</main>
+
+<footer id="login"><div class="wrap">
+  <div class="fgrid">
+    <div><a class="logo" href="#top" style="color:#fff;margin-bottom:14px"><i></i>Plumline</a><p style="font-size:14.5px;max-width:300px">Project management software for construction and field-service teams.</p></div>
+    <div><h6>Product</h6><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#product">Mobile app</a><a href="#faq">Integrations</a></div>
+    <div><h6>Company</h6><a href="#customers">Customers</a><a href="#top">About</a><a href="#top">Careers</a><a href="#demo">Contact</a></div>
+    <div><h6>Support</h6><a href="#faq">Help centre</a><a href="#faq">Security</a><a href="#top">Status</a><a href="#login">Sign in</a></div>
+  </div>
+  <div class="copy"><span>© 2026 Plumline Software Inc. A fictional company created for demonstration.</span><span>Privacy · Terms</span></div>
+</div></footer>
+
+<script>
+const prices=document.querySelectorAll('[data-m]'),mo=document.getElementById('mo'),yr=document.getElementById('yr');
+function setBilling(a){mo.classList.toggle('on',!a);yr.classList.toggle('on',a);prices.forEach(p=>p.textContent='$'+(a?p.dataset.y:p.dataset.m))}
+mo.onclick=()=>setBilling(false);yr.onclick=()=>setBilling(true);
+document.getElementById('demoForm').addEventListener('submit',e=>{e.preventDefault();document.getElementById('formFields').style.display='none';document.getElementById('ok').style.display='block'});
+</script>
+</body>
+</html>
